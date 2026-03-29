@@ -1,0 +1,22 @@
+name: SupportDeskEnv
+version: 1.0.0
+description: A real-world simulation of a customer support ticket resolution system where an AI agent interacts with tickets and resolves them.
+tasks:
+  - id: task_1
+    name: "EASY - Only classification"
+  - id: task_2
+    name: "MEDIUM - Classification and relevant question"
+  - id: task_3
+    name: "HARD - Full resolution"
+action_space:
+  - classify_ticket(category: str)
+  - ask_user(question: str)
+  - respond_to_user(message: str)
+  - issue_refund(amount: str)
+  - escalate_ticket(reason: str)
+  - close_ticket()
+observation_schema:
+  ticket_text: str
+  conversation_history: list[str]
+  current_status: str
+  last_action_error: bool
